@@ -1,0 +1,208 @@
+/* ==========================================================================
+   zaqar-portfolio — style.css
+   v0.0.1a01 · Design tokens taken from adventofcode.com/static/style.css
+   ========================================================================== */
+
+:root {
+  --bg:          #0f0f23;
+  --text:        #cccccc;
+  --link:        #009900;
+  --link-hover:  #99ff99;
+  --title:       #00cc00;
+  --white:       #ffffff;
+  --star:        #ffff66;
+  --silver:      #9999cc;
+  --dim:         #666666;
+  --code-bg:     #10101a;
+  --code-border: #333340;
+  --row-hover:   rgba(119, 119, 165, 0.2);
+  --error:       #ff0000;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Source Code Pro", monospace;
+  font-weight: 300;
+  font-size: 14pt;
+  line-height: 1.5;
+}
+
+::selection { background: #19193b; color: var(--white); }
+
+a { color: var(--link); text-decoration: none; outline: 0; }
+a:hover, a:focus { color: var(--link-hover); }
+a:focus-visible, input:focus-visible { outline: 1px dotted var(--link-hover); outline-offset: 2px; }
+
+h1, h2 { font-size: 1em; font-weight: normal; }   /* AoC's flat heading style */
+em { color: var(--white); font-style: normal; text-shadow: 0 0 5px var(--white); }
+em.star { color: var(--star); text-shadow: 0 0 5px var(--star); }
+.quiet { opacity: 0.5; }
+.aside { opacity: 0.6; font-size: 0.85em; }
+
+pre, code { font-family: "Source Code Pro", monospace; }
+code {
+  border: 1px solid var(--code-border);
+  background: var(--code-bg);
+  padding: 0 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--code-bg);
+  padding: 0.5em 1em;
+}
+.skip-link:focus { left: 0; z-index: 200; }
+
+.page { max-width: 60em; margin: 0 auto; padding: 1.5em 1em 3em; }
+
+/* ---------- Header ---------- */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25em 1em;
+  margin-bottom: 2em;
+  cursor: default;
+}
+header h1 { display: inline-block; margin: 0; }
+header h1 a {
+  color: var(--title);
+  text-shadow: 0 0 2px var(--title), 0 0 5px var(--title);
+}
+header h1 a:hover, header h1 a:focus {
+  color: var(--link-hover);
+  text-shadow: 0 0 2px var(--link-hover), 0 0 5px var(--link-hover);
+}
+.title-wrap { opacity: 0.33; white-space: pre; }
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+header nav li { padding: 0 0.6em; }
+header nav a.nav-active { color: var(--link-hover); }
+header .user { margin-left: auto; white-space: nowrap; }
+#clock { color: var(--text); }
+
+/* ---------- Hero ---------- */
+#hero { margin-bottom: 2.5em; }
+.stars-art {
+  margin: 0;
+  color: var(--star);
+  opacity: 0.7;
+  font-size: clamp(7px, 2vw, 17px);
+  line-height: 1.2;
+}
+.banner {
+  margin: 0 0 0.75em;
+  color: var(--title);
+  text-shadow: 0 0 5px rgba(0, 204, 0, 0.45);
+  font-size: clamp(7px, 2vw, 17px);
+  line-height: 1.2;
+  user-select: none;
+}
+.tagline { margin: 0 0 0.25em; min-height: 1.5em; }
+.prompt { color: var(--title); }
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--title);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Articles (AoC layout) ---------- */
+article { max-width: 45em; margin: 2em 0; }
+article h2 { color: var(--white); margin: 1em 0; white-space: nowrap; }
+article ul { list-style: none; padding: 0; }
+article li { padding-left: 2.5em; position: relative; margin-bottom: 0.35em; }
+article li::before { content: "- "; position: absolute; left: 1em; }
+
+/* ---------- Featured projects ---------- */
+.featured li { margin-bottom: 1em; }
+.featured .lang { color: var(--silver); }
+.featured p { margin: 0.1em 0 0; font-size: 0.85em; }
+
+/* ---------- Live repo archive (AoC leaderboard rows) ---------- */
+.repo-list { margin-top: 0.5em; }
+.repo-row {
+  display: grid;
+  grid-template-columns: 6ch minmax(10ch, 24ch) 13ch 1fr;
+  gap: 0 1ch;
+  padding: 0.1em 0.4em;
+  color: var(--text);
+  font-size: 0.85em;
+}
+.repo-row:hover, .repo-row:focus { background: var(--row-hover); color: var(--text); }
+.repo-stars { color: var(--star); white-space: nowrap; }
+.repo-stars.zero { color: var(--dim); }
+.repo-name { color: var(--link); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.repo-row:hover .repo-name { color: var(--link-hover); }
+.repo-lang { color: var(--silver); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.repo-desc { opacity: 0.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Stack checklist (AoC settings style) ---------- */
+.checklist li::before { content: "[X] "; color: var(--link); left: 0; }
+.checklist li { color: var(--white); padding-left: 3.5em; }
+
+/* ---------- Stats ---------- */
+.stats p { margin: 0.2em 0; }
+.stats-label { display: inline-block; min-width: 16ch; color: var(--dim); }
+.stats-value { color: var(--white); text-shadow: 0 0 5px var(--white); }
+
+/* ---------- Terminal ---------- */
+.term {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  padding: 0.75em 1em;
+  cursor: text;
+  font-size: 0.85em;
+}
+.term-output { max-height: 22em; overflow-y: auto; }
+.term-line { white-space: pre-wrap; word-break: break-word; margin: 0; }
+.term-echo .term-prompt { color: var(--title); }
+.term-echo .term-cmd { color: var(--white); }
+.term-error { color: var(--error); }
+.term-star { color: var(--star); text-shadow: 0 0 5px var(--star); }
+.term-form { display: flex; gap: 1ch; margin-top: 0.25em; }
+.term-prompt { color: var(--title); white-space: nowrap; }
+#term-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--white);
+  font: inherit;
+  caret-color: var(--title);
+  padding: 0;
+}
+
+/* ---------- Footer ---------- */
+footer { margin-top: 3em; font-size: 0.8em; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  body { font-size: 12pt; }
+  header .user { margin-left: 0; width: 100%; }
+  .repo-row { grid-template-columns: 6ch 1fr auto; }
+  .repo-desc { grid-column: 2 / -1; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
