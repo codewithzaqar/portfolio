@@ -6,7 +6,7 @@
 "use strict";
 
 (() => {
-  const VERSION = "v0.0.1a01";
+  const VERSION = "v0.0.1a02";
   const GITHUB_USER = "codewithzaqar";
   const API = "https://api.github.com";
   const PROFILE_URL = `https://github.com/${GITHUB_USER}`;

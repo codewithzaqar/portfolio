@@ -206,3 +206,14 @@ footer { margin-top: 3em; font-size: 0.8em; }
   .cursor { animation: none; }
   * { scroll-behavior: auto !important; }
 }
+
+/* Self-hosted Source Code Pro (variable, latin subset).
+   One 22 KB file covers all weights; font-display swaps in the
+   system monospace fallback until it loads. url() is relative to this file. */
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("fonts/source-code-pro-latin-var.woff2") format("woff2");
+}
